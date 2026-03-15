@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     const existingUser = await prisma.user.findUnique({
       where: { email },
     });
-
+    console.log('User exists:', existingUser);
     if (existingUser) {
       return NextResponse.json(
         { error: 'An account with this email already exists' },

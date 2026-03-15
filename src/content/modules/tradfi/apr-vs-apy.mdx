@@ -1,0 +1,159 @@
+# APR vs APY
+
+When dealing with loans, savings accounts, credit cards, or investment products, you will often see two terms used to describe interest: APR and APY. Both describe the cost or return associated with borrowing or lending money, but they measure interest in slightly different ways.
+
+Understanding the difference between APR and APY is important because it helps you accurately compare financial products and understand the real cost or return of an investment or loan.
+
+At a high level:
+
+- APR (Annual Percentage Rate) describes the yearly interest rate without accounting for compounding.
+- APY (Annual Percentage Yield) describes the yearly return including the effects of compounding.
+
+Because of this difference, APY typically represents the actual effective annual return, while APR represents the stated annual rate before compounding is considered.
+
+# What APR is
+
+APR, or Annual Percentage Rate, represents the yearly cost of borrowing money or the yearly rate earned on an investment without accounting for compounding.
+
+In simple terms, APR shows the base interest rate over one year. It assumes that interest is calculated on the principal amount but does not include the additional effects that occur when interest is added back to the balance and begins generating its own interest.
+
+APR is commonly used in products such as:
+
+- Credit cards
+- Personal loans
+- Mortgages
+- Car loans
+
+For example, if a loan has an APR of 10%, it means the lender charges interest equivalent to 10% of the borrowed amount per year. However, if interest is calculated monthly or daily, the actual amount paid over time may be slightly higher than the simple annual rate suggests.
+
+Because APR does not account for compounding, it is often used as a standardized way to compare borrowing costs across different lenders.
+
+# What APY is
+
+APY, or Annual Percentage Yield, measures the total return earned on an investment after accounting for compounding interest.
+
+Compounding occurs when interest earned on an account is added back to the balance, allowing future interest to be calculated on a larger amount. In other words, you begin earning interest on your interest.
+
+APY reflects this effect by calculating the true annual return assuming that compounding occurs throughout the year.
+
+APY is most commonly used with savings products such as:
+
+- Savings accounts
+- Certificates of deposit (CDs)
+- Interest-bearing investment accounts
+- Some crypto yield platforms
+
+For example, if an account has an APY of 5%, it means that after accounting for compounding, the total amount earned over the year will equal 5% of the original balance.
+
+Because APY includes compounding, it usually provides a more accurate representation of how much an investment will grow over time.
+
+# Why the difference matters
+
+The difference between APR and APY matters because compounding can significantly affect the true cost or return of a financial product.
+
+If interest compounds frequently—such as daily or monthly—the total interest earned or paid over a year will be higher than the simple annual rate suggests.
+
+For example, imagine a savings account with a 5% interest rate that compounds monthly. Each month, the interest earned is added to the account balance, which increases the amount on which future interest is calculated. Over time, this compounding effect results in slightly more than a simple 5% return.
+
+Similarly, with loans, compounding can increase the total cost of borrowing beyond what the simple interest rate might imply.
+
+Because of this, APY often provides a clearer picture of the real return on savings, while APR provides a clearer way to compare borrowing costs between lenders.
+
+# How to calculate APR and APY
+
+Understanding how APR and APY are calculated helps explain why they can produce different results even when the base interest rate appears the same.
+
+## Calculating APR
+
+APR represents the simple annual interest rate without accounting for compounding.
+
+If a lender charges interest multiple times throughout the year, the APR is often derived from the periodic interest rate.
+
+The formula for APR is:
+
+$$
+APR = {r}\times{n}
+$$
+
+Where:
+
+- $r$ = interest rate period
+- $n$ = number of periods per year
+
+**Example**
+
+Suppose a loan charges 1% interest per month.
+
+Since there are 12 months in a year, the APR would be:
+
+$$
+APR = 0.01\times{12}=0.12
+$$
+
+Converting to a percentage, we would have:
+
+$$
+APR = 12\%
+$$
+
+This means the loan advertises a 12% annual percentage rate, but this calculation does not account for compounding.
+
+## Calculating APY
+
+APY includes the effects of compounding, which means interest earned during the year also earns additional interest.
+
+The formula for APY is:
+
+$$
+APY = \left(1 + \frac{r}{n}\right)^{n}-1
+$$
+
+Where:
+
+- $r$ = annual interest rate
+- $n$ = number of compounding periods per year
+
+This formula calculates the true annual return after compounding occurs.
+
+**Example**
+
+Assume a savings account advertises a $12\%$ APR and compounds monthly.
+
+The APY can be calculated as:
+
+$$
+APY = \left(1 + \frac{0.12}{12}\right)^{12}-1
+$$
+
+Step by step:
+
+$$
+\begin{aligned}
+  APY &= \left(1 + 0.01\right)^{12}-1 \\
+  &= 1.01^{12}-1 \\
+  &\approx 0.1268
+\end{aligned}
+$$
+
+Converted to a percentage:
+
+$$
+APY \approx 12.68\%
+$$
+
+Even though the APR is 12%, the effective yearly return is 12.68% because of compounding.
+
+# Why APY is usually higher than APR
+
+The more frequently interest compounds, the greater the difference between the APR and APY.
+
+<AprApyCalculator />
+
+# Conclusion
+
+APR and APY describe interest in different ways:
+
+- APR shows the base yearly rate without compounding
+- APY shows the true yearly return including compounding
+
+Because of this difference, APY is usually the better metric when evaluating savings or investments, while APR is more commonly used when comparing loans.
