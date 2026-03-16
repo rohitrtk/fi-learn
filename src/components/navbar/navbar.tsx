@@ -3,6 +3,8 @@ import NavbarUserMenu from './navbar-user-menu';
 import NavbarSignInButton from './navbar-sign-in-button';
 import NavbarLogo from './navbar-logo';
 import NavbarToggleTheme from './navbar-toggle-theme';
+import NavbarWalletButton from './navbar-wallet-button';
+import { Separator } from '../ui/separator';
 
 const Navbar = async () => {
   const session = await auth();
@@ -21,6 +23,8 @@ const Navbar = async () => {
         <NavbarLogo />
         <div className='flex items-center justify-center gap-4'>
           <NavbarToggleTheme />
+          <NavbarWalletButton />
+          <Separator orientation='vertical' />
           {user ? <NavbarUserMenu user={user} /> : <NavbarSignInButton />}
         </div>
       </div>

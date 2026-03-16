@@ -2,6 +2,7 @@ import { auth } from '@/auth';
 import MetricsCard from '@/components/dashboard/metrics-card';
 import ModuleCard from '@/components/dashboard/module-card';
 import { getDashboardModules, getDashboardStats } from '@/db/dashboard';
+import { Activity, CircleCheck, NotebookPen } from 'lucide-react';
 import { redirect } from 'next/navigation';
 
 const DashboardPage = async () => {
@@ -23,14 +24,17 @@ const DashboardPage = async () => {
         <MetricsCard
           title='Modules Available'
           value={stats.modulesAvailable.toString()}
+          icon={<NotebookPen />}
         />
         <MetricsCard
           title='Modules Completed'
           value={stats.modulesCompleted.toString()}
+          icon={<CircleCheck />}
         />
         <MetricsCard
           title='Quiz Attempts'
           value={stats.quizAttempts.toString()}
+          icon={<Activity />}
         />
       </section>
       <section className='space-y-4'>

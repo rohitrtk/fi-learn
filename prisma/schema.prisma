@@ -101,6 +101,7 @@ model QuizQuestion {
   module      Module          @relation(fields: [moduleId], references: [id], onDelete: Cascade)
 
   @@index([moduleId, order])
+  @@unique([moduleId, order])
 }
 
 model QuizOption {

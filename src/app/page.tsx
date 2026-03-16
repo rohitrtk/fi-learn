@@ -9,10 +9,6 @@ const HomePage = async () => {
 
   return (
     <section className='flex flex-1 flex-col justify-center w-full h-full bg-transparent'>
-      {/* https://www.vecteezy.com/vector-art/5051669-abstract-futuristic-technology-background-of-blue-random-bar-city-block-data */}
-      <div className='fixed inset-0 -z-10 opacity-10 bg-[url("/bg.jpg")] bg-center bg-no-repeat bg-cover grayscale scale-x-[-1] invert-100 dark:invert-0' />
-      <div className='fixed inset-0 -z-5 backdrop-blur-xs' />
-
       <h1 className='text-8xl tracking-tight text-foreground font-semibold'>
         FiLearn
       </h1>

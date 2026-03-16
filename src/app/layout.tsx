@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import '@/styles/globals.css';
 import Navbar from '@/components/navbar/navbar';
-import ThemeProvider from '@/components/theme-provider';
+import ThemeProvider from '@/components/providers/theme-provider';
+import Background from '@/components/background';
+import Web3Provider from '@/components/providers/web3-provider';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -35,10 +37,13 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <Navbar />
-          <main className='flex flex-col min-h-screen w-full max-w-6xl mx-auto bg-transparent items-center pt-32 px-6 py-4'>
-            {children}
-          </main>
+          <Web3Provider>
+            <Navbar />
+            <Background />
+            <main className='flex flex-col min-h-screen w-full max-w-6xl mx-auto bg-transparent items-center pt-32 px-6 py-4'>
+              {children}
+            </main>
+          </Web3Provider>
         </ThemeProvider>
       </body>
     </html>

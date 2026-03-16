@@ -5,11 +5,14 @@ import {
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu';
 import { Button } from '../ui/button';
 import { Avatar, AvatarFallback } from '../ui/avatar';
 import { signOut } from 'next-auth/react';
+import { CircleUser, LogOut, Settings } from 'lucide-react';
 
 type Props = {
   user: {
@@ -23,22 +26,35 @@ const NavbarUserMenu = ({ user }: Props) => {
   return (
     <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
-        <Button size='lg' variant='outline' className='cursor-pointer'>
-          <div className='flex gap-2 items-center justify-center'>
-            <span className='truncate font-medium capitalize'>{user.name}</span>
-            <Avatar>
-              <AvatarFallback>U</AvatarFallback>
-            </Avatar>
-          </div>
+        <Button variant='ghost' size='icon' className='outline-0'>
+          <Avatar>
+            <AvatarFallback>U</AvatarFallback>
+          </Avatar>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent className='w-50' align='end'>
         <DropdownMenuGroup>
+          <DropdownMenuLabel>Account</DropdownMenuLabel>
+          <DropdownMenuItem disabled>
+            <CircleUser />
+            <div className='flex flex-col items-start justify-center'>
+              <span className='truncate font-semibold capitalize'>
+                {user.name}
+              </span>
+              <span className='text-[10px] font-semibold'>{user.email}</span>
+            </div>
+          </DropdownMenuItem>
+          <DropdownMenuItem>
+            <Settings />
+            Settings
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
           <DropdownMenuItem
             onClick={() => signOut({ callbackUrl: '/' })}
-            className='cursor-pointer'
+            className='flex items-center justify-start cursor-pointer'
+            variant='destructive'
           >
-            Sign Out
+            <LogOut /> Sign Out
           </DropdownMenuItem>
         </DropdownMenuGroup>
       </DropdownMenuContent>

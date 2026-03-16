@@ -73,7 +73,7 @@ const SignInPage = () => {
 
   return (
     <div className='flex items-center justify-center w-full max-w-6xl'>
-      <Card className='w-full max-w-md'>
+      <Card className='w-full max-w-md shadow-md'>
         <CardHeader>
           <CardTitle className='text-2xl font-semibold tracking-wide'>
             Sign In
