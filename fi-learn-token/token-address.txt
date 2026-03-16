@@ -1,0 +1,2 @@
+Address: 0xe0d1d713807e8b592f813147d2435dcc14efd310
+Etherscan: https://sepolia.etherscan.io/token/0xE0d1D713807e8B592F813147d2435DCC14EFD310

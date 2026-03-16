@@ -5,6 +5,7 @@ import { Label } from '../ui/label';
 import { RadioGroup, RadioGroupItem } from '../ui/radio-group';
 import { Button } from '../ui/button';
 import { cn, shuffle } from '@/lib/utils';
+import { useAccount } from 'wagmi';
 
 type QuizQuestion = {
   id: string;
@@ -49,14 +50,20 @@ const QuizForm = ({
   const [result, setResult] = useState<QuizResult | null>(null);
   const [error, setError] = useState<string>('');
 
+  const { isConnected, address } = useAccount();
+
   const [isCompleted, setIsCompleted] = useState<boolean>(
     initialProgress?.isCompleted ?? false,
   );
   const [rewardClaimed, setRewardClaimed] = useState<boolean>(
     initialProgress?.rewardClaimed ?? false,
   );
-  const [showRewardButton, setShowRewardButton] = useState<boolean>(false);
-
+  const [showRewardButton, setShowRewardButton] = useState<boolean>(
+    (initialProgress?.isCompleted &&
+      !Boolean(initialProgress?.rewardClaimed)) ??
+      false,
+  );
+  console.log(initialProgress);
   const handleSelect = (questionId: string, optionId: string) => {
     setAnswers((prev) => ({
       ...prev,
@@ -76,9 +83,7 @@ const QuizForm = ({
     setIsSubmitting(true);
 
     try {
-      const url = `/api/modules/${moduleId}/quiz`;
-
-      const res = await fetch(url, {
+      const res = await fetch(`/api/modules/${moduleId}/quiz`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -106,6 +111,31 @@ const QuizForm = ({
       }
     } catch (err) {
       setError('Something went wrong while submitting the quiz.');
+      console.error(err);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleClaimReward = async () => {
+    setError('');
+
+    try {
+      setIsSubmitting(true);
+      const res = await fetch(`/api/modules/${moduleId}/reward`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          wallet: address,
+        }),
+      });
+      const { success, txHash, rewardAmount } = await res.json();
+
+      if (success) {
+        setShowRewardButton(false);
+        setRewardClaimed(true);
+      }
+    } catch (err) {
       console.error(err);
     } finally {
       setIsSubmitting(false);
@@ -142,7 +172,7 @@ const QuizForm = ({
             </p>
           </div>
           {!rewardClaimed && showRewardButton ? (
-            <Button>
+            <Button onClick={handleClaimReward}>
               Claim {rewardAmount} Token{rewardAmount === 1 ? '' : 's'}
             </Button>
           ) : null}

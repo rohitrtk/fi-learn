@@ -158,6 +158,8 @@ model ModuleProgress {
   lastAttemptAt   DateTime?
   rewardClaimed   Boolean   @default(false)
   rewardClaimedAt DateTime?
+  rewardTxHash    String?
+  rewardWallet    String?
   module          Module    @relation(fields: [moduleId], references: [id], onDelete: Cascade)
   user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
